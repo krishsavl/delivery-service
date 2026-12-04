@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f7">
+  <title>Choose a delivery time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="booking-page">
+  <main class="booking-shell">
+    <a class="brand booking-brand" href="./index.html"><span class="brand-mark">d</span><span>daymark<span class="brand-dot">.</span></span></a>
+    <section class="booking-card">
+      <div class="shop-logo">C</div><p class="eyebrow">CEDAR & CRUMB</p><h1>When should we bring it?</h1><p class="subhead">Choose a delivery time that works for you.</p>
+      <div class="booking-step"><span class="step-number">1</span><strong>Pick a delivery time</strong></div>
+      <div class="customer-slots" id="customer-slots"></div>
+      <form id="customer-form" class="customer-form hidden">
+        <div class="booking-step"><span class="step-number">2</span><strong>Your details</strong></div>
+        <label>Your name<input required name="name" autocomplete="name" maxlength="160" placeholder="e.g. Sam Lee"></label>
+        <div class="form-row"><label>Email address<input required name="email" type="email" autocomplete="email" maxlength="320" placeholder="you@example.com"></label><label>Phone <span class="optional">(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+91 98765 43210"></label></div>
+        <label>Order note <span class="optional">(optional)</span><textarea name="orderNote" rows="2" maxlength="300" placeholder="Anything we should know?"></textarea></label>
+        <p class="form-error" id="booking-error" role="alert"></p>
+        <button type="submit" class="button button-primary button-wide">Confirm delivery time <span>→</span></button>
+        <p class="privacy-note">Your details are used to arrange this delivery.</p>
+      </form>
+      <section class="success-card hidden" id="booking-success"><div class="success-check">✓</div><p class="eyebrow">YOU’RE ALL SET</p><h2>Your delivery is booked.</h2><p id="success-detail"></p><button class="button button-secondary" id="book-another">Choose another time</button></section>
+      <p class="demo-note"><i></i> This is a demo booking page. Bookings are saved in this browser.</p>
+    </section>
+    <p class="booking-footer">Scheduling made simple with <strong>daymark.</strong></p>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./booking.js"></script>
+</body>
+</html>

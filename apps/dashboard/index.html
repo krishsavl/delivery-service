@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f7">
+  <title>Delivery desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./index.html" aria-label="Daymark home"><span class="brand-mark">d</span><span>daymark<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="workspace-switch"><span class="store-avatar">C</span><span class="workspace-copy"><strong id="merchant-name">Cedar & Crumb</strong><small>Merchant workspace</small></span><span class="chevron">⌄</span></button>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="bookings"><span class="nav-icon">▤</span> Bookings <span class="nav-count" id="nav-booking-count">0</span></button>
+        <button class="nav-item" data-view="slots"><span class="nav-icon">◷</span> Delivery slots</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✳</div><strong>Need a hand?</strong><p>Get tips for setting up your delivery schedule.</p><a href="#getting-started">Visit the quick guide <span>↗</span></a></div>
+        <button class="profile-button"><span class="profile-avatar">AS</span><span><strong>Alex Smith</strong><small>Owner</small></span><span class="more">···</span></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><strong id="crumb-title">Overview</strong></div><div class="top-actions"><span class="demo-pill"><i></i> Demo workspace</span><button class="icon-button" aria-label="Notifications">♧<b></b></button><button class="top-avatar" aria-label="Account">AS</button></div></header>
+      <div class="page-wrap">
+        <section class="view" id="overview-view">
+          <div class="welcome-row"><div><p class="eyebrow" id="today-label">YOUR DELIVERY DESK</p><h1>Your day, <span>in good order.</span></h1><p class="subhead">Here’s what’s happening with your deliveries.</p></div><button class="button button-primary" data-action="new-slot"><span>＋</span> Add a delivery slot</button></div>
+          <div class="metrics-grid">
+            <article class="metric-card"><div class="metric-heading"><span>Bookings today</span><span class="metric-icon mint">▤</span></div><div class="metric-value" id="metric-today">0</div><div class="metric-foot"><span class="trend">↗</span> <span id="metric-today-note">Across all delivery times</span></div></article>
+            <article class="metric-card"><div class="metric-heading"><span>Open capacity</span><span class="metric-icon lavender">◷</span></div><div class="metric-value" id="metric-capacity">0</div><div class="metric-foot">Places available in upcoming slots</div></article>
+            <article class="metric-card"><div class="metric-heading"><span>On the way</span><span class="metric-icon peach">⌁</span></div><div class="metric-value" id="metric-transit">0</div><div class="metric-foot">Orders out for delivery today</div></article>
+            <article class="metric-card"><div class="metric-heading"><span>Delivery slots</span><span class="metric-icon blue">◫</span></div><div class="metric-value" id="metric-slots">0</div><div class="metric-foot">Open times over the next 7 days</div></article>
+          </div>
+          <div class="content-grid">
+            <section class="panel schedule-panel"><div class="panel-heading"><div><h2>Upcoming delivery times</h2><p>See where there’s still room.</p></div><button class="text-button" data-view="slots">Manage slots <span>→</span></button></div><div class="schedule-list" id="upcoming-slots"></div></section>
+            <section class="panel activity-panel"><div class="panel-heading"><div><h2>Recent bookings</h2><p>Your latest customer orders.</p></div><button class="panel-more" aria-label="More options">···</button></div><div class="activity-list" id="recent-bookings"></div><button class="view-all-button" data-view="bookings">View all bookings <span>→</span></button></section>
+          </div>
+          <section class="tip-banner" id="getting-started"><div class="tip-art">✳</div><div><span class="tip-kicker">A LITTLE TIP</span><h3>Make room for your busiest days.</h3><p>Set a capacity for each delivery time so you never promise more than your team can deliver.</p></div><button class="tip-close" aria-label="Dismiss tip">×</button></section>
+        </section>
+        <section class="view hidden" id="bookings-view">
+          <div class="page-heading"><div><p class="eyebrow">ORDER MANAGEMENT</p><h1>Bookings</h1><p class="subhead">Keep every delivery moving smoothly.</p></div><a class="button button-secondary" href="./booking.html" target="_blank">↗ Preview booking page</a></div>
+          <div class="panel table-panel"><div class="table-toolbar"><div class="filter-tabs"><button class="filter-tab selected" data-filter="all">All <span id="count-all">0</span></button><button class="filter-tab" data-filter="confirmed">Confirmed</button><button class="filter-tab" data-filter="out_for_delivery">On the way</button><button class="filter-tab" data-filter="delivered">Delivered</button></div><label class="search-box"><span>⌕</span><input id="booking-search" type="search" placeholder="Search bookings"></label></div><div class="table-scroll"><table><thead><tr><th>CUSTOMER</th><th>DELIVERY TIME</th><th>ORDER</th><th>STATUS</th><th></th></tr></thead><tbody id="booking-rows"></tbody></table></div><div class="table-empty hidden" id="bookings-empty">No bookings match this view yet.</div></div>
+        </section>
+        <section class="view hidden" id="slots-view">
+          <div class="page-heading"><div><p class="eyebrow">CAPACITY PLANNING</p><h1>Delivery slots</h1><p class="subhead">Set the times your customers can choose.</p></div><button class="button button-primary" data-action="new-slot"><span>＋</span> Add a delivery slot</button></div>
+          <div class="slot-info"><span class="info-mark">i</span><span>Bookings automatically close when a time reaches its capacity.</span><a href="./booking.html" target="_blank">Preview customer view ↗</a></div>
+          <div class="slots-grid" id="all-slots"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog class="modal" id="slot-modal"><form id="slot-form"><div class="modal-head"><div><p class="eyebrow">CAPACITY PLANNING</p><h2>Add a delivery slot</h2></div><button type="button" class="modal-close" data-close-modal aria-label="Close">×</button></div><label>Delivery date and start time<input required type="datetime-local" name="startsAt"></label><div class="form-row"><label>Duration<select name="duration"><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></label><label>Order capacity<input required name="capacity" type="number" min="1" max="500" value="8"></label></div><p class="form-error" id="slot-error" role="alert"></p><div class="modal-actions"><button type="button" class="button button-secondary" data-close-modal>Cancel</button><button type="submit" class="button button-primary">Create slot</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
